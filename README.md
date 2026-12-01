@@ -1,6 +1,6 @@
 # ULA de 8 bits em Verilog
 
-Unidade Lógica e Aritmética de 8 bits desenvolvida para a disciplina de Circuitos Digitais 
+Unidade Lógica e Aritmética de 8 bits desenvolvida para a disciplina de Circuitos Digitais.
 
 ## Operações
 
@@ -15,12 +15,32 @@ Unidade Lógica e Aritmética de 8 bits desenvolvida para a disciplina de Circui
 | 110 | A == B        |
 | 111 | A != B        |
 
-Saídas: `y` (resultado), `carry`, `overflow` e `zero`.
+Entradas: `A`, `B` (8 bits), `op` (3 bits) e `clk`.
+Saídas: `Y` (resultado de 8 bits), `carry`, `overflow` e `zero`, registradas na borda do clock.
 
 ## Arquivos
 
-- `ula8.v`: módulos da ULA
-- `ula8_tb.v`: testbench
+**ULA**
+- `ULA.v`: ULA principal (liga as operações, o MUX, as flags e os registradores de saída)
+- `ULA_tb.v`: testbench da ULA
+- `MUX.v`: multiplexador 8:1 de 8 bits que escolhe o resultado pelo `op`
+- `flipflop_8b.v`: flip-flop D e registrador de 8 bits
+
+**Aritméticas**
+- `meio_soma.v`: meio somador
+- `somador_completo.v`: somador completo
+- `somador_8bits.v`: somador de 8 bits
+- `subtrator_meio.v`: meio subtrator
+- `subtrator_completo.v`: subtrator completo
+- `subtrators_8bits.v`: subtrator de 8 bits
+- `multiplicador.v`: multiplicador de 8 bits (resultado de 16 bits)
+
+**Lógicas e comparação**
+- `and.v`: AND de 8 bits
+- `not.v`: NOT de 8 bits
+- `xor_8bits.v`: XOR de 8 bits
+- `Igualdade.v`: igualdade (A == B)
+- `Desigualdade.v`: desigualdade (A != B)
 
 ## Autores
 
